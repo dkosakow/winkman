@@ -73,6 +73,7 @@ See [docs/development.md](docs/development.md) for setup and [docs/pinout.md](do
 
 ## Status
 v0.1 Winkman is a usable music player and podcast player though hooked up to life support and immobile
+
 v0.3 WinkMan is an active prototype. The current display driver supports partial-refresh waveforms over a full framebuffer. True rectangular window updates are under investigation; see [docs/display-driver.md](docs/display-driver.md).
 
 Future Updates:
