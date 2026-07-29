@@ -3,17 +3,14 @@
 **A tactile, offline music player built on Raspberry Pi, MPD, button and rotary encoder controls, and an e-ink display.**
 ## Design philosophy
 
-### Quiet technology
-WinkMan does not compete for attention. There are no notifications, feeds, badges, animations for their own sake, or even a separate “Now Playing” screen. Playback information is known by the user and the user is required to learn the simple device's controls: short press, long press, double press, and scrolling are the only options.
+There are no notifications or unnecessary anything. This is a purpose-built device for myself and mine :). There's not even a "Now Playing" screen. Playback information and interaction is known by the user and the user is required to learn the simple device's controls: short press, long press, double press, and scrolling are the only options.
 
 ### Tactile before graphical
 The rotary encoder and three buttons are the primary interface.
 
 ### Stable ownership
 Each layer has one job:
-```text
 GPIO / Keyboard → Command → Controller → Browser → Player → Display
-```
 - **Input** translates physical gestures into commands.
 - **Controller** decides what a command means in the current mode.
 - **Browser** owns navigation, frames, selection, and pagination.
@@ -45,7 +42,6 @@ Before exit, WinkMan saves podcast progress, pauses playback (only if it was pla
 Volume mode is indicated by inverting the speaker and volume number in the footer. Other footer information continues to update normally.
 
 ## Repository layout
-```text
 browser.py       Browser stack, frames, selection, pagination
 command.py       Command enum
 controller.py    Command interpretation and UI mode
@@ -58,10 +54,8 @@ state.py         Display-ready application state
 display.py       Rendering, face animation, and refresh policy
 scripts/         Local-to-Pi development helpers
 docs/            Architecture, hardware, and driver notes
-```
 
-## Development model\
-```text
+## Development model
 Windows PC                         Raspberry Pi
 ──────────                         ────────────
 VS Code / Git  ── Ethernet/SSH ──> deployed source
@@ -69,27 +63,24 @@ VS Code / Git  ── Ethernet/SSH ──> deployed source
                                       MPD + GPIO
                                          │
                                     python main.py
-```
 Edit and commit on the PC. Deploy tracked files with:
 
-```powershell
 .\scripts\deploy.ps1
-```
 
 Then connect with ordinary SSH and use `tmux` for running and logs. This avoids the memory and swap load of VS Code Remote-SSH on a 1 GB Pi. (kept crashing ssh)
 
 See [docs/development.md](docs/development.md) for setup and [docs/pinout.md](docs/pinout.md) for wiring.
 
 ## Status
-v0.1 Winkman is a usable music player and podcast player. 
-
-v0.3
-WinkMan is an active prototype. The current display driver supports partial-refresh waveforms over a full framebuffer. True rectangular window updates are under investigation; see [docs/display-driver.md](docs/display-driver.md).
+v0.1 Winkman is a usable music player and podcast player though hooked up to life support and immobile
+v0.3 WinkMan is an active prototype. The current display driver supports partial-refresh waveforms over a full framebuffer. True rectangular window updates are under investigation; see [docs/display-driver.md](docs/display-driver.md).
 
 Future Updates:
 - Winkman desktop software for uploading, reoganizing, and deleting music to/from the device.
 - Larger Battery (requires adapter)
 - Partial screen refresh completion
+- UPS hat and battery.
+- Pi zero w2 migration.
 - Potentially a companion app for phone. 
 - 3D printed enclosure. 
 - printed PCB to replace majority of wiring. 
