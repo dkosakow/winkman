@@ -1,0 +1,3 @@
+gpiozero
+python-mpd2
+Pillow
