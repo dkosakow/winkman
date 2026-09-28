@@ -16,8 +16,7 @@
 - UPS & 4-hour battery test 
 
 ## Getting Started
-### 1
-From the pi's terminal:
+### 1 From the pi's terminal:
 ```bash
 sudo apt update
 sudo apt install -y git python3-venv python3-pip mpd
